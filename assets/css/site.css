@@ -535,3 +535,26 @@ html[lang="ml"] .hero h1 { font-size: clamp(28px, 3vw, 40px); }
 .brand img { width: 56px; height: 56px; }
 .foot__brand img { width: 64px; height: 64px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .15); }
 @media (max-width: 640px) { .brand img { width: 44px; height: 44px; } }
+
+/* ---------- three gods rotate: right → centre → left → (behind) right ----------
+   All three images share one 9s cycle; each starts at a different point of it.
+   Without motion (reduced-motion setting) they simply rest in their own slots. */
+.devo__gods { --big: 56px; --step: 64px; position: relative; display: block; gap: 0;
+              width: calc(var(--step) * 2 + var(--big)); height: var(--big); }
+.devo__gods img, .devo__gods img.is-main { position: absolute; left: 0; top: 0; width: var(--big); height: var(--big);
+              border-color: var(--gold); animation: godTurn 9s cubic-bezier(.65, 0, .35, 1) infinite; }
+.devo__gods img:nth-child(1) { transform: translateX(0) scale(.82); z-index: 1; animation-delay: -3s; }
+.devo__gods img:nth-child(2) { transform: translateX(var(--step)) scale(1); z-index: 3; border-color: var(--sun); animation-delay: 0s; }
+.devo__gods img:nth-child(3) { transform: translateX(calc(var(--step) * 2)) scale(.82); z-index: 1; animation-delay: -6s; }
+@keyframes godTurn {
+  0%, 26%    { transform: translateX(var(--step)) scale(1); z-index: 3; opacity: 1; border-color: var(--sun); }
+  33.3%, 58% { transform: translateX(0) scale(.82); z-index: 2; opacity: 1; border-color: var(--gold); }
+  62%        { transform: translateX(0) scale(.6); z-index: 0; opacity: 0; }
+  63%        { transform: translateX(calc(var(--step) * 2)) scale(.6); z-index: 0; opacity: 0; }
+  66.6%, 92% { transform: translateX(calc(var(--step) * 2)) scale(.82); z-index: 2; opacity: 1; border-color: var(--gold); }
+  100%       { transform: translateX(var(--step)) scale(1); z-index: 3; opacity: 1; border-color: var(--sun); }
+}
+@media (max-width: 640px) {
+  .devo__gods { --big: 60px; --step: 70px; }
+  .devo__gods img, .devo__gods img.is-main { width: var(--big); height: var(--big); }
+}
