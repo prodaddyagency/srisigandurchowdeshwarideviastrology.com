@@ -128,7 +128,7 @@ html:not([lang="en"]) body { line-height: 1.75; }
 .hero__fee b { font: 800 26px/1 var(--head); color: var(--gold); }
 .hero__fee small { color: rgba(255, 240, 225, .7); font-size: 13px; }
 .form__head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-.form__head img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 10%; border: 2px solid var(--sun); }
+.form__head img { flex: none; width: 60px; height: 60px; aspect-ratio: 1; border-radius: 50%; box-sizing: border-box; box-shadow: 0 0 0 3px #fff, 0 8px 18px -8px rgba(74, 24, 16, .6); object-fit: cover; object-position: 50% 50%; border: 2.5px solid var(--sun); }
 .form__head b { display: block; font: 700 19px/1.25 var(--head); color: var(--night); }
 .form__head small { color: var(--muted); font-size: 14px; }
 .form__fee { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 10px 14px; border-radius: 12px; background: #FFF4E5; border: 1px solid rgba(232, 144, 42, .45); font-weight: 600; color: var(--night); font-size: 14.5px; }
@@ -418,3 +418,120 @@ html:not([lang="en"]) body { line-height: 1.75; }
 
 /* Malayalam words are long: slightly smaller hero title */
 html[lang="ml"] .hero h1 { font-size: clamp(28px, 3vw, 40px); }
+
+/* ---------- phone polish (≤640px) ---------- */
+@media (max-width: 640px) {
+  body { padding-bottom: 92px; }
+  .sec, .book { padding: 64px 0; }
+  .head { margin-bottom: 32px; }
+
+  /* header: logo + name on the left, language + menu on the right (Call lives in the bottom bar) */
+  .hdr__in { height: 64px; gap: 10px; }
+  .brand { gap: 9px; min-width: 0; }
+  .brand img { width: 38px; height: 38px; flex: none; }
+  .brand b { font-size: 14.5px; line-height: 1.2; }
+  .brand small { display: none; }
+  .hdr__call { display: none; }
+  .hdr__right { gap: 6px; }
+  .lang__btn { height: 38px; padding: 0 10px; gap: 6px; font-size: 13px; }
+  .lang__btn svg { width: 16px; height: 16px; }
+
+  /* hero */
+  .hero { padding-top: 12px; }
+  .hero__photo { height: 360px; }
+  .badge--yrs { top: 274px; }
+  .pill { font-size: 11.5px; padding: 7px 12px; letter-spacing: .02em; margin-bottom: 16px; }
+  .hero h1 { font-size: 31px; line-height: 1.15; }
+  html:not([lang="en"]) .hero h1 { font-size: 26px; line-height: 1.35; }
+  html:not([lang="en"]) .h2 { font-size: 24px; }
+  .hero__fee { margin-bottom: 20px; }
+
+  /* one WhatsApp entry on phones: the bottom bar (the round floating button covered the headline) */
+  .fab { display: none; }
+  .mbar { left: 10px; right: 10px; bottom: 10px; gap: 8px; padding: 7px; border-radius: 18px;
+          background: rgba(46, 13, 7, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+          box-shadow: 0 16px 36px -10px rgba(0, 0, 0, .55); margin-bottom: env(safe-area-inset-bottom); }
+  .mbar a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 8px; border-radius: 12px;
+            font: 600 15px var(--body); color: #fff; background: linear-gradient(135deg, var(--sun), var(--sun-2)); }
+  .mbar a.mbar__wa { background: linear-gradient(135deg, #2BD36B, #17A84E); }
+  .mbar svg { width: 19px; height: 19px; fill: #fff; flex: none; }
+
+  /* booking form: three consult options on one row */
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .seg label { min-width: 0; }
+  .seg span { padding: 11px 4px; font-size: 13.5px; }
+
+  /* stats */
+  .stat { padding: 30px 10px; }
+  .stat b { font-size: 44px; }
+  .stat b:not([data-count]) { font-size: 34px; }
+  .stat span { font-size: 13.5px; }
+
+  /* 16 problems: compact 2-column tiles instead of one long list */
+  .prob { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prob a { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 14px; }
+  .prob svg { width: 40px; height: 40px; padding: 8px; }
+  .prob b { font-size: 14.5px; }
+  .prob small { font-size: 12.5px; }
+
+  /* offices: compact rows */
+  .off { gap: 12px; }
+  .off__card { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: center; text-align: left; padding: 18px 20px; }
+  .off__pin { grid-row: 1 / span 3; width: 46px; height: 46px; margin: 0; background-size: 22px; }
+  .off__card h3 { font-size: 20px; }
+  .off__card p { margin: 0 0 4px; font-size: 14px; }
+
+  /* gallery, FAQ, footer */
+  .gal img { height: 300px; }
+  .faq__in { gap: 20px; }
+  .faq__list summary { font-size: 16px; padding: 18px 44px 18px 0; }
+  .faq__list summary::after { top: 13px; }
+  .foot { padding-top: 56px; }
+  .foot__base { flex-direction: column; gap: 6px; }
+}
+
+/* phone hero: keep Guruji's face clear — "open today" chip sits on the photo's bottom edge, 25+ low on the right */
+@media (max-width: 640px) {
+  .hero__photo img { object-position: 50% 4%; }
+  .badge--live { top: 340px; left: 50%; right: auto; transform: translateX(-50%); animation: none;
+                 white-space: nowrap; padding: 9px 16px; font-size: 13px; border-radius: 999px; }
+  .badge--yrs { top: 258px; right: 14px; padding: 9px 12px; gap: 8px; border-radius: 14px; }
+  .badge--yrs b { font-size: 26px; }
+  .badge--yrs span { font-size: 11.5px; }
+  .hero__copy { padding-top: 44px; }
+}
+@media (max-width: 640px) {
+  html[lang="ml"] .brand b, html[lang="kn"] .brand b { font-size: 12.5px; line-height: 1.3; }
+  html:not([lang="en"]) .mbar a { font-size: 13.5px; }
+}
+
+/* ---------- devotional: Om Sai Ram + three gods ---------- */
+.devo { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.devo__om { margin: 0; font: 700 17px/1.2 "Noto Sans Devanagari", var(--body); letter-spacing: .04em;
+            background: linear-gradient(135deg, var(--sun), var(--sun-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.devo__gods { display: flex; align-items: center; gap: 12px; }
+.devo__gods img { width: 46px; height: 46px; flex: none; border-radius: 50%; object-fit: cover; aspect-ratio: 1;
+                  border: 2px solid var(--gold); box-shadow: 0 0 0 2px #fff, 0 6px 14px -6px rgba(74, 24, 16, .55); }
+.devo__gods img.is-main { width: 56px; height: 56px; border-color: var(--sun); }
+.hdr__in { height: 108px; }
+.devo--bar { display: none; }
+@media (max-width: 1100px) {
+  .devo--hdr { display: none; }
+  .hdr__in { height: 76px; }
+  .devo--bar { display: flex; padding: 12px 0 6px; background: var(--sand); }
+}
+@media (max-width: 640px) {
+  .hdr__in { height: 64px; }
+  .devo--bar { padding: 10px 0 4px; gap: 6px; }
+  .devo__om { font-size: 16px; }
+  .devo__gods { gap: 14px; }
+  .devo__gods img { width: 50px; height: 50px; }
+  .devo__gods img.is-main { width: 60px; height: 60px; }
+}
+
+/* ---------- logo: Sri Siganduru Chowdeshwari Devi in a gold ring ---------- */
+.brand img, .foot__brand img, .logo-round { flex: none; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--gold); box-shadow: 0 0 0 2px #fff, 0 8px 18px -8px rgba(74, 24, 16, .6); }
+.brand img { width: 56px; height: 56px; }
+.foot__brand img { width: 64px; height: 64px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .15); }
+@media (max-width: 640px) { .brand img { width: 44px; height: 44px; } }
